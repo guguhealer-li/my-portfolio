@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>{% if post %}Edit Post{% else %}New Post{% endif %}</h2>
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <p>
+        <label>Title:</label><br>
+        <input type="text" name="title" value="{{ post.title if post }}" required style="width: 100%; padding: 0.5rem; margin: 0.5rem 0;">
+    </p>
+    <p>
+        <label>Content:</label><br>
+        <textarea name="content" rows="10" required style="width: 100%; padding: 0.5rem; margin: 0.5rem 0;">{{ post.content if post }}</textarea>
+    </p>
+    <button type="submit" class="btn">{% if post %}Update{% else %}Publish{% endif %}</button>
+    <a href="{{ url_for('blog') }}" class="btn btn-outline">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card terminal-card" style="margin-top: 4rem; border: 1px solid var(--border-color);">
+
+            <div class="text-center mb-4">
+                <i class="fas fa-user-plus fa-3x" style="color: var(--highlight);"></i>
+                <h3 class="mt-3" style="letter-spacing: 2px;">CREATE USER</h3>
+            </div>
+
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+                    <label style="color: var(--text-secondary); font-size: 0.9rem;">root@system:~$ new_username</label>
+                    <input type="text" name="username" class="form-control" placeholder="_" required
+                           style="background: #000; border-color: var(--border-color); color: var(--highlight);">
+                </div>
+
+                <div class="mb-4">
+                    <label style="color: var(--text-secondary); font-size: 0.9rem;">root@system:~$ new_password</label>
+                    <input type="password" name="password" class="form-control" placeholder="********" required
+                           style="background: #000; border-color: var(--border-color); color: var(--highlight);">
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; border-color: var(--highlight); color: var(--highlight);">
+                    > Write to /etc/passwd
+                </button>
+            </form>
+
+            <div class="text-center mt-3">
+                <small class="text-muted">Already configured? <a href="{{ url_for('login') }}">ssh login</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

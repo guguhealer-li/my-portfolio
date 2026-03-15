@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row align-items-center" style="min-height: 60vh;">
+    <div class="col-lg-8 mx-auto">
+        <div style="margin-bottom: 2rem;">
+            <p style="color: var(--accent); margin-bottom: 0.5rem;">
+                <i class="fas fa-terminal"></i> system_status: <span style="color: var(--success);">ONLINE</span>
+            </p>
+            <h1 style="font-size: 2.5rem; border-right: 0.1em solid var(--cursor-color); animation: blink 1s infinite; display: inline-block;">
+                Hello, I'm XXX
+            </h1>
+        </div>
+
+        <div class="card" style="border-left: 4px solid var(--accent); padding: 1.5rem; background: rgba(0,0,0,0.3);">
+            <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">// former_role: Test Manager @ Huawei</p>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">// current_status: MSc Computing Student @ Cardiff</p>
+
+            <div style="color: var(--text-primary); font-size: 1.1rem;">
+                <p>
+                    <span style="color: var(--accent);">def</span> <span style="color: var(--highlight);">intro</span>(self):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;"""<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;Bridging the gap between <b>QA Rigor</b> and <b>Dev Agility</b>.<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;Focusing on Systems Programming, Web Dev & Automation.<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;"""<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return <span style="color: #a5d6ff;">"Ready to code"</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-4" style="display: flex; gap: 1rem;">
+            <a href="{{ url_for('projects') }}" class="btn">
+                <i class="fas fa-code"></i> ./view_projects.sh
+            </a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline">
+                <i class="fas fa-envelope"></i> ./contact_me.py
+            </a>
+            <a href="{{ url_for('cv') }}" class="btn btn-outline">
+                <i class="fas fa-file-alt"></i> cat cv.txt
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* 定义光标闪烁动画 */
+    @keyframes blink {
+        50% { border-color: transparent; }
+    }
+</style>
+{% endblock %}

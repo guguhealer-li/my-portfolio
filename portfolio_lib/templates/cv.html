@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <div class="d-flex justify-content-between text-muted mb-4" style="border-bottom: 1px solid var(--border-color);">
+            <span>YUHUI_LI(1)</span>
+            <span>User Commands</span>
+            <span>YUHUI_LI(1)</span>
+        </div>
+
+        <div class="man-page-content" style="padding-left: 1rem;">
+
+            <h3 style="color: var(--accent); margin-top: 2rem;">NAME</h3>
+            <p style="padding-left: 3rem;">Yuhui Li - Test Manager, Developer, MSc Student</p>
+
+            <h3 style="color: var(--accent); margin-top: 2rem;">SYNOPSIS</h3>
+            <p style="padding-left: 3rem;">
+                <span style="color: var(--highlight);">yuhui</span> [--location "Cardiff, UK"] [--role "Student"]
+            </p>
+
+            <h3 style="color: var(--accent); margin-top: 2rem;">DESCRIPTION</h3>
+            <div style="padding-left: 3rem;">
+                <p>
+                    <strong>Yuhui Li</strong> is a former Test Manager at Huawei turned MSc Computing student.
+                    Specializes in bridging the gap between hardware validation and software engineering.
+                    Capable of executing complex test strategies and developing automation tools.
+                </p>
+            </div>
+
+            <h3 style="color: var(--accent); margin-top: 2rem;">EDUCATION</h3>
+            <div style="padding-left: 3rem;">
+                <p><strong>MSc Computing</strong> @ Cardiff University (2025 - 2026)</p>
+                <p class="text-muted">> Focusing on Web Dev, System Design, and Python Programming.</p>
+            </div>
+
+            <h3 style="color: var(--accent); margin-top: 2rem;">HISTORY</h3>
+            <div style="padding-left: 3rem;">
+                <p><strong>Test Manager</strong> @ Huawei Technologies (2022 - 2024)</p>
+                <ul class="list-unstyled">
+                    <li>- Led QA for xxx server modules.</li>
+                    <li>- Managed 15-member team.</li>
+                    <li>- Reduced manual testing time by 96% via Python scripts.</li>
+                    <li>- Built "One-Click" test generation tools.</li>
+                </ul>
+            </div>
+
+            <h3 style="color: var(--accent); margin-top: 2rem;">AUTHOR</h3>
+            <p style="padding-left: 3rem;">Written by Yuhui Li.</p>
+
+        </div>
+
+        <div class="d-flex justify-content-between text-muted mt-5" style="border-top: 1px solid var(--border-color); padding-top: 0.5rem;">
+            <span>v1.0.0</span>
+            <span>2025-12-31</span>
+            <span>YUHUI_LI(1)</span>
+        </div>
+
+        <div class="text-center mt-4">
+             <a href="{{ url_for('home') }}" class="btn btn-outline">q (Quit)</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

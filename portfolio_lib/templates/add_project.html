@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card terminal-card">
+            <div class="mb-4 pb-2 border-bottom border-secondary">
+                <h2 class="h4 mb-0">
+                    <span style="color: var(--accent);">root@portfolio:~/projects</span>$ mkdir new_project
+                </h2>
+            </div>
+
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+                    <label style="color: var(--text-secondary); font-family: var(--font-mono);">
+                        > Project Name (Title):
+                    </label>
+                    <input type="text" name="title" required
+                           class="form-control"
+                           placeholder="e.g. One-Click Test Script"
+                           style="background: #000; color: var(--highlight); border: 1px solid var(--border-color);">
+                </div>
+
+                <div class="mb-3">
+                    <label style="color: var(--text-secondary); font-family: var(--font-mono);">
+                        > Description (README.md):
+                    </label>
+                    <textarea name="description" required rows="6"
+                              class="form-control"
+                              placeholder="Describe the project functionality..."
+                              style="background: #000; color: var(--text-primary); border: 1px solid var(--border-color);"></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label style="color: var(--text-secondary); font-family: var(--font-mono);">
+                        > Project URL (Optional):
+                    </label>
+                    <input type="text" name="link"
+                           class="form-control"
+                           placeholder="https://github.com/..."
+                           style="background: #000; color: var(--accent); border: 1px solid var(--border-color);">
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('projects') }}" class="btn btn-outline">
+                        <i class="fas fa-times"></i> Cancel (Ctrl+C)
+                    </a>
+                    <button type="submit" class="btn">
+                        <i class="fas fa-save"></i> Commit Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

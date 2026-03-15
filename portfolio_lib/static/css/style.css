@@ -1,0 +1,371 @@
+/* ========== Geek/Terminal Theme Variables (Option B) ========== */
+:root {
+    --bg-primary: #0d1117;
+    --bg-card: #161b22;
+    --text-primary: #f0f6fc;
+    --text-secondary: #b1bac4;
+    --text-muted: #6e7681;
+    --border-color: #30363d;
+    --accent: #2ea043;
+    --accent-hover: #3fb950;
+    --highlight: #58a6ff;
+    --danger: #f85149;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    --cursor-color: #58a6ff;
+}
+
+[data-theme="light"] {
+    /* Variables for Light Mode (in case needed) */
+    --bg-primary: #ffffff;
+    --bg-card: #f6f8fa;
+    --text-primary: #24292f;
+    --text-secondary: #57606a;
+    --text-muted: #8c959f;
+    --border-color: #d0d7de;
+    --accent: #1f883d;
+    --accent-hover: #1a7f37;
+    --highlight: #0969da;
+    --cursor-color: #0969da;
+}
+
+/* ========== Global Reset & Basics ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--bg-primary);
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-mono);
+    background-color: transparent;
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+    min-height: 100%;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 500;
+}
+
+/* Remove underline from links unless hovered */
+a {
+    text-decoration: none;
+    color: var(--highlight);
+    transition: all 0.2s;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: var(--accent);
+}
+
+/* ========== Navbar (Command Line Style) ========== */
+.navbar {
+    background-color: var(--bg-primary) !important;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+    box-shadow: none; /* Flat design, no shadow */
+}
+
+.navbar-brand {
+    color: var(--accent) !important;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* Add terminal prompt > before brand */
+.navbar-brand::before {
+    content: "> ";
+    color: var(--text-muted);
+}
+
+/* Add blinking cursor _ after brand */
+.navbar-brand::after {
+    content: "_";
+    animation: blink 1s step-end infinite;
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-secondary) !important;
+    font-size: 0.95rem;
+    margin: 0 0.5rem;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--text-primary) !important;
+    background-color: var(--border-color);
+    border-radius: 4px;
+}
+
+/* ========== Buttons (Hard-edged Style) ========== */
+.btn, .subBt {
+    font-family: var(--font-mono);
+    border: 1px solid var(--accent); /* Wireframe style */
+    background: transparent;
+    color: var(--accent);
+    border-radius: 2px; /* Nearly square corners */
+    padding: 0.5rem 1.2rem;
+    transition: all 0.2s;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover, .subBt:hover {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(46, 160, 67, 0.4); /* Neon glow effect */
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border-color: var(--text-secondary);
+    color: var(--text-secondary);
+}
+
+.btn-outline:hover {
+    background: var(--text-secondary);
+    color: var(--bg-primary);
+    box-shadow: none;
+}
+
+/* ========== Cards (Terminal Window Look) ========== */
+.card, .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: none; /* Flat design */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Top bar decoration for terminal look */
+.project-card::before {
+    content: "● ● ●";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 24px;
+    background: var(--border-color);
+    color: #666;
+    font-size: 10px;
+    line-height: 24px;
+    padding-left: 10px;
+    letter-spacing: 4px;
+    opacity: 0.5;
+}
+
+/* Reserve space for the top bar */
+.project-card {
+    padding-top: 2.5rem;
+}
+
+.project-card:hover {
+    border-color: var(--accent); /* Green border on hover */
+}
+
+/* Typography Headings */
+h1, h2, h3 {
+    color: var(--text-primary);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+/* Markdown-style heading prefixes */
+h1::before {
+    content: "# ";
+    color: var(--accent);
+}
+
+h2::before {
+    content: "## ";
+    color: var(--accent);
+    opacity: 0.7;
+}
+
+/* ========== Forms ========== */
+.form-control {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    border-radius: 2px;
+}
+
+.form-control:focus {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border-color: var(--highlight);
+    box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2);
+}
+
+/* ========== Footer ========== */
+.footer {
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-muted);
+}
+
+.status-badge {
+    background: transparent;
+    border: 1px solid var(--text-muted);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* ========== Animations ========== */
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ========== Skills List ========== */
+.skills-list li {
+    border-bottom: 1px dashed var(--border-color);
+    padding: 0.5rem 0;
+}
+
+/* Add shell prompt symbol */
+.skills-list li::before {
+    content: "$ ";
+    color: var(--accent);
+    margin-right: 10px;
+}
+
+/* Progress bar replacing stars */
+.skill-bar {
+    display: inline-block;
+    height: 10px;
+    background: var(--border-color);
+    width: 100px;
+    margin-left: 10px;
+}
+
+.skill-progress {
+    height: 100%;
+    background: var(--accent);
+}
+
+/* ========== Utility Classes ========== */
+.text-center { text-align: center; }
+.mt-4 { margin-top: 1.5rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+.py-4 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.border-top { border-top: 1px solid var(--border-color) !important; }
+
+#matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+[data-theme="light"] #matrix-bg {
+    display: none;
+}
+
+.card, .project-card, .navbar {
+    background: rgba(13, 17, 23, 0.95) !important;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] .card,
+[data-theme="light"] .project-card,
+[data-theme="light"] .navbar {
+    background: var(--bg-card) !important;
+    backdrop-filter: none;
+}
+
+/* ==========================================================================
+   Light Mode Special Effects: The Engineering Grid (Blueprints)
+   ========================================================================== */
+
+[data-theme="light"] #matrix-bg {
+    display: none !important;
+}
+
+[data-theme="light"] body {
+    background-color: #f0f2f5;
+
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+
+    background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+
+    animation: gridMove 60s linear infinite;
+}
+
+@keyframes gridMove {
+    0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+    100% { background-position: -500px 500px, -500px 500px, -500px 500px, -500px 500px; }
+}
+
+[data-theme="light"] .card,
+[data-theme="light"] .project-card,
+[data-theme="light"] .navbar {
+    background: rgba(255, 255, 255, 0.85) !important;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    color: var(--text-primary);
+}
+
+[data-theme="light"] .navbar-brand {
+    color: #1f883d !important;
+}
+
+label {
+    color: var(--text-primary) !important;
+    font-weight: 600;
+}
+
+.form-control::placeholder {
+    color: #8b949e !important;
+    opacity: 1;
+}
+
+.form-control {
+    color: #ffffff !important;
+    background-color: #0d1117 !important;
+}
+
+.admin-action-card p.small,
+.text-muted {
+    color: #a3b3c9 !important;
+}
+
+.message-entry .text-secondary {
+    color: #d2a8ff !important;
+}
+
+.message-entry .text-muted {
+    color: #a3b3c9 !important;
+}
+
+#admin-log {
+    color: #8b949e !important;
+}

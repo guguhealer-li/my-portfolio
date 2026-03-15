@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h1>System Resources (Skills)</h1>
+        <p class="text-secondary mb-4">// Current stack proficiency loaded from kernel...</p>
+
+        <div class="card terminal-card" style="border: 1px solid var(--border-color); padding: 2rem;">
+            <div class="skill-row mb-4">
+                <div class="d-flex justify-content-between mb-1">
+                    <span style="color: var(--accent); font-weight: bold;">Python / Backend</span>
+                    <span class="text-secondary">85% [LOADED]</span>
+                </div>
+                <div class="skill-bar" style="width: 100%; height: 10px; background: var(--border-color); border-radius: 2px;">
+                    <div class="skill-progress" style="width: 85%; height: 100%; background-color: var(--accent); box-shadow: 0 0 8px var(--accent);"></div>
+                </div>
+            </div>
+
+            <div class="skill-row mb-4">
+                <div class="d-flex justify-content-between mb-1">
+                    <span style="color: var(--highlight); font-weight: bold;">JavaScript / HTML / CSS</span>
+                    <span class="text-secondary">75% [OPTIMIZED]</span>
+                </div>
+                <div class="skill-bar" style="width: 100%; height: 10px; background: var(--border-color); border-radius: 2px;">
+                    <div class="skill-progress" style="width: 75%; height: 100%; background-color: var(--highlight); box-shadow: 0 0 8px var(--highlight);"></div>
+                </div>
+            </div>
+
+            <div class="skill-row mb-4">
+                <div class="d-flex justify-content-between mb-1">
+                    <span style="color: #d2a8ff; font-weight: bold;">Flask / Web Frameworks</span>
+                    <span class="text-secondary">60% [RUNNING]</span>
+                </div>
+                <div class="skill-bar" style="width: 100%; height: 10px; background: var(--border-color); border-radius: 2px;">
+                    <div class="skill-progress" style="width: 60%; height: 100%; background-color: #d2a8ff; box-shadow: 0 0 8px #d2a8ff;"></div>
+                </div>
+            </div>
+
+            <div class="skill-row mb-4">
+                <div class="d-flex justify-content-between mb-1">
+                    <span style="color: var(--danger); font-weight: bold;">Testing (Selenium/Pytest)</span>
+                    <span class="text-secondary">90% [HIGH PRIORITY]</span>
+                </div>
+                <div class="skill-bar" style="width: 100%; height: 10px; background: var(--border-color); border-radius: 2px;">
+                    <div class="skill-progress" style="width: 90%; height: 100%; background-color: var(--danger); box-shadow: 0 0 8px var(--danger);"></div>
+                </div>
+            </div>
+
+            <div class="skill-row">
+                <div class="d-flex justify-content-between mb-1">
+                    <span style="color: #e3b341; font-weight: bold;">Linux / Shell Scripting</span>
+                    <span class="text-secondary">70% [EXECUTING]</span>
+                </div>
+                <div class="skill-bar" style="width: 100%; height: 10px; background: var(--border-color); border-radius: 2px;">
+                    <div class="skill-progress" style="width: 70%; height: 100%; background-color: #e3b341; box-shadow: 0 0 8px #e3b341;"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="mt-3 text-muted" style="font-size: 0.8rem;">
+            > Note: Ratings are based on current academic iteration (v2025.09).<br>
+            > Auto-updating...
+        </p>
+    </div>
+</div>
+{% endblock %}

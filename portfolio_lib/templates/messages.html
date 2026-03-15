@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 style="margin: 0;">/var/spool/mail/root</h2>
+                <p class="text-secondary mb-0">> Reading incoming transmission packets...</p>
+            </div>
+            <span class="badge" style="background: var(--highlight); color: #000; font-family: var(--font-mono);">
+                TOTAL: {{ messages|length }}
+            </span>
+        </div>
+
+        <div class="card terminal-card" style="min-height: 60vh;">
+
+            {% if messages %}
+                <div class="table-responsive">
+                    <div class="d-flex text-muted mb-3 pb-2 border-bottom border-secondary small" style="font-family: var(--font-mono);">
+                        <div style="width: 200px;">TIMESTAMP</div>
+                        <div style="width: 250px;">SENDER (SOURCE)</div>
+                        <div class="flex-grow-1">PAYLOAD (CONTENT)</div>
+                    </div>
+
+                    {% for m in messages %}
+                    <div class="message-entry mb-4" style="font-family: var(--font-mono);">
+                        <div class="d-flex flex-wrap align-items-baseline mb-1">
+                            <span style="width: 200px; color: var(--accent);">
+                                [{{ m.created_at.strftime('%Y-%m-%d %H:%M') if m.created_at else 'UNKNOWN' }}]
+                            </span>
+
+                            <span style="width: 250px; color: var(--highlight);">
+                                <i class="fas fa-user-astronaut"></i> {{ m.name }}
+                            </span>
+
+                            <span class="text-secondary small">
+                                &lt;{{ m.email }}&gt;
+                            </span>
+                        </div>
+
+                        <div class="p-2 mt-1" style="border-left: 2px solid var(--border-color); background: rgba(255,255,255,0.02); margin-left: 10px;">
+                            <span style="color: var(--text-muted); margin-right: 10px;">DATA >></span>
+                            <span style="color: var(--text-primary);">{{ m.content }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mt-4 text-center text-muted">
+                    --- END OF STREAM ---
+                </div>
+
+            {% else %}
+                <div class="d-flex flex-column align-items-center justify-content-center h-100 mt-5">
+                    <i class="fas fa-inbox fa-3x mb-3" style="color: var(--text-muted); opacity: 0.5;"></i>
+                    <p class="text-muted">> Buffer empty. No new messages.</p>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .message-entry:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+    .message-entry:hover div[style*="border-left"] {
+        border-left-color: var(--highlight) !important;
+    }
+</style>
+{% endblock %}

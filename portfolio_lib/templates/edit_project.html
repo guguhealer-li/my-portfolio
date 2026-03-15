@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card terminal-card" style="border-color: var(--highlight);">
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom" style="border-color: var(--highlight) !important;">
+                <h2 class="h5 mb-0" style="font-family: var(--font-mono); color: var(--text-primary);">
+                    <span style="color: var(--accent);">VIM</span> - {{ project.title }}
+                </h2>
+                <span class="badge" style="background: var(--highlight); color: #000;">INSERT MODE</span>
+            </div>
+
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+                    <label style="color: var(--text-secondary); font-family: var(--font-mono);">
+                        > var project_title =
+                    </label>
+                    <input type="text" name="title" value="{{ project.title }}" required
+                           class="form-control"
+                           style="background: #000; color: var(--highlight); border: 1px solid var(--border-color); font-family: var(--font-mono);">
+                </div>
+
+                <div class="mb-3">
+                    <label style="color: var(--text-secondary); font-family: var(--font-mono);">
+                        > var description = """
+                    </label>
+                    <textarea name="description" required rows="8"
+                              class="form-control"
+                              style="background: #000; color: var(--text-primary); border: 1px solid var(--border-color); font-family: var(--font-mono);">{{ project.description }}</textarea>
+                    <div class="text-end" style="color: var(--text-secondary);">"""</div>
+                </div>
+
+                <div class="mb-4">
+                    <label style="color: var(--text-secondary); font-family: var(--font-mono);">
+                        > var repo_url =
+                    </label>
+                    <input type="text" name="link" value="{{ project.link }}"
+                           class="form-control"
+                           style="background: #000; color: var(--accent); border: 1px solid var(--border-color); font-family: var(--font-mono);">
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top border-secondary">
+                    <a href="{{ url_for('projects') }}" class="btn btn-outline" style="font-size: 0.9rem;">
+                        <span class="text-danger">:q!</span> (Quit without saving)
+                    </a>
+
+                    <button type="submit" class="btn" style="border-color: var(--highlight); color: var(--highlight);">
+                        <i class="fas fa-save"></i> :wq (Write & Quit)
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="text-center mt-2 text-muted small">
+            "{{ project.title }}" [Modified] -- line 1 of 30 --100%--
+        </div>
+    </div>
+</div>
+{% endblock %}
